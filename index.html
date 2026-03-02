@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stash - Local-First Bookmarking for Chrome</title>
+  <meta name="description" content="Stash is a local-first Chrome bookmarking extension with one-click save, tags, notes, metadata previews, search, layouts, and bulk tools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="glow glow-a"></div>
+  <div class="glow glow-b"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"></div>
+      <span>Stash</span>
+    </div>
+    <a class="top-link" href="https://github.com/karnagebitcoin/stash" target="_blank" rel="noreferrer">GitHub</a>
+  </header>
+
+  <main>
+    <section class="hero container reveal">
+      <p class="eyebrow">Chrome Extension</p>
+      <h1>Bookmark everything. Find anything fast.</h1>
+      <p class="subhead">
+        Stash is a local-first bookmarking extension inspired by MyMind patterns:
+        one-click save, tags and notes, rich previews, and a clean searchable library.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/karnagebitcoin/stash" target="_blank" rel="noreferrer">View on GitHub</a>
+        <a class="btn btn-ghost" href="#features">Explore Features</a>
+      </div>
+    </section>
+
+    <section class="library-preview container reveal">
+      <div class="library-shell">
+        <div class="library-toolbar">
+          <div class="library-logo">
+            <span class="library-mark">S</span>
+            <span>Stash Library Preview</span>
+          </div>
+          <div class="library-searchbar">Search title, URL, tags, or notes...</div>
+          <div class="library-toolbar-actions" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="library-chips" role="tablist" aria-label="Bookmark filters">
+          <button class="library-chip active" type="button" data-filter="all" aria-pressed="true">All bookmarks</button>
+          <button class="library-chip" type="button" data-filter="design" aria-pressed="false">design</button>
+          <button class="library-chip" type="button" data-filter="inspiration" aria-pressed="false">inspiration</button>
+          <button class="library-chip" type="button" data-filter="ai" aria-pressed="false">ai</button>
+          <button class="library-chip" type="button" data-filter="tools" aria-pressed="false">tools</button>
+          <button class="library-chip" type="button" data-filter="reading" aria-pressed="false">reading</button>
+        </div>
+
+        <div class="library-grid">
+          <article class="stash-card" data-topics="design inspiration">
+            <img class="stash-thumb" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80" alt="Abstract desk setup with camera and notebook.">
+            <div class="stash-content">
+              <h3 class="stash-title">Unsplash Moodboard Picks</h3>
+              <p class="stash-url">unsplash.com</p>
+              <p class="stash-note">A rotating set of hero images for landing page concepts and social previews.</p>
+              <div class="stash-tags"><span>photos</span><span>design</span><span>assets</span></div>
+            </div>
+          </article>
+
+          <article class="stash-card" data-topics="tools">
+            <img class="stash-thumb" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80" alt="Code editor on a monitor in a dark room.">
+            <div class="stash-content">
+              <h3 class="stash-title">Component Recipes Repository</h3>
+              <p class="stash-url">github.com/atlas-labs/component-recipes</p>
+              <p class="stash-note">Useful UI snippets, utility patterns, and commit references for quick builds.</p>
+              <div class="stash-tags"><span>github</span><span>code</span><span>ui</span></div>
+            </div>
+          </article>
+
+          <article class="stash-card" data-topics="design inspiration">
+            <img class="stash-thumb" src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80" alt="Colorful gradient design elements on a board.">
+            <div class="stash-content">
+              <h3 class="stash-title">Dribbble Motion and UI Roundup</h3>
+              <p class="stash-url">dribbble.com</p>
+              <p class="stash-note">Fresh card layouts and interaction references for polished interface details.</p>
+              <div class="stash-tags"><span>dribbble</span><span>inspiration</span><span>motion</span></div>
+            </div>
+          </article>
+
+          <article class="stash-card" data-topics="reading">
+            <div class="stash-thumb placeholder">news.ycombinator.com</div>
+            <div class="stash-content">
+              <h3 class="stash-title">Hacker News Deep Reads</h3>
+              <p class="stash-url">news.ycombinator.com</p>
+              <p class="stash-note">Long-form threads worth revisiting for product, startup, and engineering context.</p>
+              <div class="stash-tags"><span>reading</span><span>hn</span><span>strategy</span></div>
+            </div>
+          </article>
+
+          <article class="stash-card" data-topics="ai reading">
+            <img class="stash-thumb" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1200&q=80" alt="Team collaboration around laptops in a studio.">
+            <div class="stash-content">
+              <h3 class="stash-title">Creator Threads Tracker</h3>
+              <p class="stash-url">x.com/designsignals</p>
+              <p class="stash-note">Interesting product and AI workflow threads to review at the end of each week.</p>
+              <div class="stash-tags"><span>x</span><span>trends</span><span>people</span></div>
+            </div>
+          </article>
+
+          <article class="stash-card" data-topics="tools">
+            <div class="stash-thumb placeholder">brave.com</div>
+            <div class="stash-content">
+              <h3 class="stash-title">Brave Browser Release Notes</h3>
+              <p class="stash-url">brave.com</p>
+              <p class="stash-note">Browser privacy and extension API updates relevant to Chrome extension builders.</p>
+              <div class="stash-tags"><span>browser</span><span>privacy</span><span>updates</span></div>
+            </div>
+          </article>
+
+          <article class="stash-card" data-topics="ai tools">
+            <img class="stash-thumb" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80" alt="Developer workspace with code and keyboard.">
+            <div class="stash-content">
+              <h3 class="stash-title">Codex Homepage Notes</h3>
+              <p class="stash-url">openai.com/codex</p>
+              <p class="stash-note">Examples of technical messaging and structure for developer-facing landing pages.</p>
+              <div class="stash-tags"><span>codex</span><span>copy</span><span>ux</span></div>
+            </div>
+          </article>
+
+          <article class="stash-card" data-topics="design inspiration">
+            <img class="stash-thumb" src="https://images.unsplash.com/photo-1484704849700-f032a568e944?auto=format&fit=crop&w=1200&q=80" alt="Minimal modern architecture with bright lighting.">
+            <div class="stash-content">
+              <h3 class="stash-title">Apple Homepage Inspiration</h3>
+              <p class="stash-url">apple.com</p>
+              <p class="stash-note">Reference for spacing rhythm, restrained typography, and premium visual hierarchy.</p>
+              <div class="stash-tags"><span>apple</span><span>minimal</span><span>layout</span></div>
+            </div>
+          </article>
+
+          <article class="stash-card" data-topics="ai reading">
+            <img class="stash-thumb" src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80" alt="Abstract globe and network lines.">
+            <div class="stash-content">
+              <h3 class="stash-title">OpenAI Product Updates</h3>
+              <p class="stash-url">openai.com</p>
+              <p class="stash-note">AI product launches, docs updates, and platform changes to monitor monthly.</p>
+              <div class="stash-tags"><span>openai</span><span>ai</span><span>updates</span></div>
+            </div>
+          </article>
+
+          <article class="stash-card" data-topics="tools">
+            <div class="stash-thumb placeholder">lumenatlas.dev</div>
+            <div class="stash-content">
+              <h3 class="stash-title">Lumen Atlas Pattern Index</h3>
+              <p class="stash-url">lumenatlas.dev</p>
+              <p class="stash-note">Imaginary reference site for interaction samples and bookmark card writing style.</p>
+              <div class="stash-tags"><span>placeholder</span><span>patterns</span><span>mock</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features container reveal">
+      <div class="feature-intro">
+        <p class="eyebrow">Highlights</p>
+        <h2>Built for fast capture and calm organization.</h2>
+      </div>
+
+      <article class="feature-card">
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2 5 5v6c0 5 3 8.5 7 11 4-2.5 7-6 7-11V5l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          <div>
+            <p class="feature-meta">Privacy Core</p>
+            <h3>Local-First by Default</h3>
+          </div>
+        </div>
+        <p>Bookmarks are stored in IndexedDB inside the extension. No account required, no cloud dependency.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 9-13h-6l0-7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <p class="feature-meta">Speed</p>
+            <h3>One-Click Capture</h3>
+          </div>
+        </div>
+        <p>Save current pages instantly, including title, URL, domain, favicon, and available metadata.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M11 4H5v6l8 8 6-6-8-8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></svg>
+          </span>
+          <div>
+            <p class="feature-meta">Organize</p>
+            <h3>Tags, Notes, Suggestions</h3>
+          </div>
+        </div>
+        <p>Add tags and notes from the popup, with quick tag suggestions to keep organization effortless.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <p class="feature-meta">Discover</p>
+            <h3>Powerful Library Search</h3>
+          </div>
+        </div>
+        <p>Search across title, URL, tags, descriptions, and notes, then filter quickly with tag chips.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v4h-7zM13 11h7v8h-7zM4 14h7v5H4z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          <div>
+            <p class="feature-meta">Layouts</p>
+            <h3>Flexible Views and Sorting</h3>
+          </div>
+        </div>
+        <p>Switch between masonry, grid, and list layouts with sorting by recent, oldest, title, or domain.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 5h2v2H4zM4 11h2v2H4zM4 15h2v2H4z" fill="currentColor"/></svg>
+          </span>
+          <div>
+            <p class="feature-meta">Scale</p>
+            <h3>Bulk + Import/Export</h3>
+          </div>
+        </div>
+        <p>Select visible items, add tags in bulk, copy URLs, export JSON, and import bookmark collections.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10h.01M10 10h.01M13 10h.01M16 10h.01M8 14h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <p class="feature-meta">Workflow</p>
+            <h3>Keyboard and Context Menus</h3>
+          </div>
+        </div>
+        <p>Use Cmd/Ctrl+Shift+S to quick-save, Cmd/Ctrl+Shift+K to open library, plus right-click save actions.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="m5 18 5-4 3 3 4-5 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <div>
+            <p class="feature-meta">Enrichment</p>
+            <h3>Smart Visual Metadata</h3>
+          </div>
+        </div>
+        <p>Automatically captures Open Graph and Twitter preview images when available, plus favicon fallback support.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 4a7.5 7.5 0 1 0 7.5 7.5A6 6 0 0 1 12 4Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+          </span>
+          <div>
+            <p class="feature-meta">Personalize</p>
+            <h3>Themes and Appearance</h3>
+          </div>
+        </div>
+        <p>Theme modes include Auto, Light, and Dark, with UI font options, dark palette choices, and masonry column settings.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-head">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m4 20 4-1 10-10-3-3L5 16l-1 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13 5 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <p class="feature-meta">Maintain</p>
+            <h3>Everyday Bookmark Actions</h3>
+          </div>
+        </div>
+        <p>Copy URL, edit details, delete items, and move through tag navigation with fast tag filtering in the library.</p>
+      </article>
+    </section>
+
+    <section class="cta container reveal">
+      <h2>Load in Chrome in under a minute</h2>
+      <p>Open chrome://extensions, enable Developer mode, click Load unpacked, and select the <strong>stash</strong> folder.</p>
+      <a class="btn btn-primary" href="https://github.com/karnagebitcoin/stash" target="_blank" rel="noreferrer">Get Started</a>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Stash homepage concept inspired by Apple-style clarity and motion.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
